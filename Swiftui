@@ -1,0 +1,89 @@
+import SwiftUI
+
+struct ContentView: View {
+    
+    // MARK: - Data
+    let planetList = ["Mars", "Jupiter", "Saturn", "Neptune"]
+    
+    let planetFacts = [
+        "Mars": "Known as the Red Planet.",
+        "Jupiter": "The largest planet in our solar system.",
+        "Saturn": "Famous for its beautiful rings.",
+        "Neptune": "The farthest planet from the Sun."
+    ]
+    
+    // MARK: - State
+    @State private var currentPlanetIndex = 0
+    @State private var factText = "Tap Reveal Fact"
+    @State private var backgroundColor = Color.black
+    
+    // MARK: - Body
+    var body: some View {
+        
+        ZStack {
+            backgroundColor
+                .ignoresSafeArea()
+            
+            VStack(spacing: 25) {
+                
+                Text("Mystery Planet Explorer")
+                    .font(.largeTitle)
+                    .fontWeight(.bold)
+                    .foregroundColor(.white)
+                    .multilineTextAlignment(.center)
+                
+                Image(planetList[currentPlanetIndex])
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxWidth: 280, maxHeight: 280)
+                    .padding()
+                
+                Text(planetList[currentPlanetIndex])
+                    .font(.title)
+                    .fontWeight(.semibold)
+                    .foregroundColor(.yellow)
+                
+                Text(factText)
+                    .font(.title3)
+                    .foregroundColor(.white)
+                    .multilineTextAlignment(.center)
+                    .padding()
+                
+                HStack(spacing: 16) {
+                    
+                    Button(action: {
+                        let planetName = planetList[currentPlanetIndex]
+                        factText = planetFacts[planetName] ?? "No fact found."
+                    }) {
+                        Text("Reveal Fact")
+                            .frame(minWidth: 120)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.purple)
+                    
+                    Button(action: {
+                        currentPlanetIndex = (currentPlanetIndex + 1) % planetList.count
+                        factText = "Tap Reveal Fact"
+                        changeBackground()
+                    }) {
+                        Text("Next Planet")
+                            .frame(minWidth: 120)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.blue)
+                }
+            }
+            .padding()
+        }
+    }
+    
+    // MARK: - Background Logic
+    func changeBackground() {
+        let colors: [Color] = [.black, .indigo, .gray, .blue, .purple]
+        backgroundColor = colors.randomElement() ?? .black
+    }
+}
+
+#Preview {
+    ContentView()
+}
